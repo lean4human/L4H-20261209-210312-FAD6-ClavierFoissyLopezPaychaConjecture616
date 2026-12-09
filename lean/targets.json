@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210312-FAD6-ClavierFoissyLopezPaychaConjecture616",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Put $V\\times_r W=\\{(v,w)\\in V\\times W : r(v,w)\\}$ and let $F=K(V\\times_r W)$ be the free vector space on this set. In the free vector space $K(V\\times W)$, let $I_{\\mathrm{bil}}(V,W)$ be the span of the ordinary additivity and scalar-multiplication relations in each of the two coordinates. Set $I=I_{\\mathrm{bil}}(V,W)\\cap F$.\n\nFor $a,b\\in F$, write $s(a,b)$ if every $(v,w)$ in the support of $a$ and every $(v^\\prime,w^\\prime)$ in the support of $b$ satisfy $r(v,v^\\prime)$ and $r(w,w^\\prime)$. Is $I$ always locality compatible with $s$? That is, for every $x,y,z\\in F$ and $t\\in I$, does $s(x,y)\\land s(x+t,z)$ imply that there exists $t^\\prime\\in I$ with $s(x+t^\\prime,y)\\land s(x+t^\\prime,z)$?",
+          "title": "Clavier–Foissy–López–Paycha Conjectural Statement 6.16 on locality compatibility",
+          "value": "Locality compatibility would allow two locality comparisons to use the same representative of a quotient class. Together with Theorem 6.12, it would make the locality tensor product a locality vector space."
+        },
+        "zh": {
+          "statement": "令 $V\\times_r W=\\{(v,w)\\in V\\times W : r(v,w)\\}$，并记以它为基的自由向量空间为 $F=K(V\\times_r W)$。在自由向量空间 $K(V\\times W)$ 中，令 $I_{\\mathrm{bil}}(V,W)$ 为两个坐标各自的通常加法关系和数乘关系所张成的子空间。置 $I=I_{\\mathrm{bil}}(V,W)\\cap F$。\n\n对 $a,b\\in F$，若 $a$ 的支集中的每个 $(v,w)$ 与 $b$ 的支集中的每个 $(v^\\prime,w^\\prime)$ 均满足 $r(v,v^\\prime)$ 和 $r(w,w^\\prime)$，就记为 $s(a,b)$。问 $I$ 是否总与 $s$ 局部相容？也就是说，对任意 $x,y,z\\in F$ 和 $t\\in I$，若 $s(x,y)\\land s(x+t,z)$，是否存在 $t^\\prime\\in I$ 使得 $s(x+t^\\prime,y)\\land s(x+t^\\prime,z)$？",
+          "title": "Clavier–Foissy–López–Paycha 猜想 6.16：局部张量积中的局部相容性",
+          "value": "局部相容性允许两次局部性比较共用同一商类的代表元。结合原文定理 6.12，它足以保证局部张量积仍是局部向量空间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pierre J. Clavier",
+          "Loïc Foissy",
+          "Diego A. López",
+          "Sylvie Paycha"
+        ],
+        "locator": "§6.3, Conjectural statement 6.16 (“Pair of locality vector spaces”), printed and PDF p. 38.",
+        "path": "README.md",
+        "prior_credit": "Clavier, Foissy, López and Paycha posed Conjectural Statement 6.16 in 2022. The cited fixed TrureTuring result refutes the universal compatibility assertion for the componentwise relation in equation (9).",
+        "revision": "14fd3f3bcb1fdbcdfbc42e505d59715195de9f16",
+        "sha256": "59d5762503a146b198ae9fad6e8a2309f39c59d68b6b772da38bdad9e1e74851"
+      },
+      "state": "preparing",
+      "target_digest": "71772492db4048f7389306f935f2c8cdf2903c6f094ea47df3f815d640789bfb"
+    }
+  }
 }
