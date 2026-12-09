@@ -39,10 +39,13 @@ def CFLP616.LocalityCompatible {K E : Type} [Field K] [AddCommGroup E] [Module K
   ∀ x y z, ∀ w ∈ W, r x y → r (x + w) z →
     ∃ w' ∈ W, r (x + w') y ∧ r (x + w') z
 
-/-- Clavier–Foissy–López–Paycha, Conjectural statement 6.16, with the pair relation of (9). -/
-def wishpool_target_prop : Prop :=
-  ∀ (K E : Type) [Field K] [CharZero K] [AddCommGroup E] [Module K E]
+def CFLP616.PairConjectureOver (K : Type) [Field K] : Prop :=
+  ∀ (E : Type) [AddCommGroup E] [Module K E]
     (r : E → E → Prop) (V W : Submodule K E), CFLP616.IsLocalityVectorSpace K r →
     CFLP616.LocalityCompatible
       (fun a b : CFLP616.freeSpan r V W => CFLP616.spanRel (Prod.RProd r r) a.1 b.1)
       ((CFLP616.bilIdeal r V W).comap (CFLP616.freeSpan r V W).subtype)
+
+/-- Clavier–Foissy–López–Paycha, Conjectural statement 6.16, with the pair relation of (9). -/
+def wishpool_target_prop : Prop :=
+  CFLP616.PairConjectureOver ℝ ∧ CFLP616.PairConjectureOver ℂ
