@@ -34,11 +34,11 @@
         "locator": "§6.3, Conjectural statement 6.16 (“Pair of locality vector spaces”), printed and PDF p. 38.",
         "path": "README.md",
         "prior_credit": "Clavier, Foissy, López and Paycha posed Conjectural Statement 6.16 in 2022. The cited fixed TrureTuring result refutes the universal compatibility assertion for the componentwise relation in equation (9).",
-        "revision": "14fd3f3bcb1fdbcdfbc42e505d59715195de9f16",
-        "sha256": "59d5762503a146b198ae9fad6e8a2309f39c59d68b6b772da38bdad9e1e74851"
+        "revision": "fdcc11160cfb3f0927a0f3845959b54b8d14005c",
+        "sha256": "18b21de893dd332e2c2e65288a2272e528672af57c28f29f77065a9ff4cd72ef"
       },
       "state": "preparing",
-      "target_digest": "71772492db4048f7389306f935f2c8cdf2903c6f094ea47df3f815d640789bfb"
+      "target_digest": "52da6f15a12c8920aa0c22553347103aefa1c2e525cff5a2fffe7567b12dae31"
     }
   }
 }
