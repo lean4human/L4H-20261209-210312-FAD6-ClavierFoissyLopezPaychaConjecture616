@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both scalar cases allow zero spaces, arbitrary dimensions and coincident subspaces.",
+      "clause": "scalar-fields",
+      "conclusion": "Both scalar cases must satisfy the positive universal compatibility assertion.",
+      "definitions": "The real and complex numbers carry their usual field instances. PairConjectureOver states the assertion for a specified field.",
+      "dependencies": "Mathlib supplies the real and complex field instances. Both conjuncts instantiate the same PairConjectureOver definition.",
+      "hypotheses": "Page 6 Notations defaults to the real or complex field. Section 6.3 keeps that convention in force.",
+      "nonvacuity": "Each field admits vector spaces with total locality. The fixed real counterexample inhabits one permitted scalar case.",
+      "quantifiers": "The conjunction applies the same universal assertion to each of the two scalar fields, with arbitrary ambient space, relation and subspaces.",
+      "scope_and_credit": "The four authors give the scalar convention in their 2022 preprint. Trureturing supplies a counterexample within the real case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty testing subset gives the whole space. The relation can fail to relate nonzero vectors to themselves.",
+      "clause": "ambient-locality",
+      "conclusion": "These locality conditions govern which ambient relations are admissible in the universal implication.",
+      "definitions": "The additive commutative group and module structure give the ambient vector space. Submodule carrier equality expresses linearity of each polar.",
+      "dependencies": "Definition 1.1 supplies the locality axioms. Definition 1.4 restricts the ambient relation to the chosen Cartesian product.",
+      "hypotheses": "The relation is symmetric, relates zero to zero, and yields a linear subspace for every polar. The two subspaces inherit the ambient relation.",
+      "nonvacuity": "For total locality every polar is the whole space. All ambient locality hypotheses therefore hold together in that example.",
+      "quantifiers": "Symmetry covers every ambient pair and polar linearity covers every testing subset. Both linear subspaces are universal.",
+      "scope_and_credit": "Clavier, Foissy, López and Paycha use ambient locality in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair of zeros belongs to the local pair set. The zero function is in the supported submodule.",
+      "clause": "local-pair-span",
+      "conclusion": "The three test vectors and both adjustments are taken in the free space on local pairs.",
+      "definitions": "Finitely supported scalar functions supported on the local pair set form the free space on that set after extension by zero.",
+      "dependencies": "Definition 1.4 gives the local pair set and Definition 1.9 uses its free space. Lean uses the supported submodule.",
+      "hypotheses": "Each supported pair must meet both coordinate membership conditions and the ambient relation.",
+      "nonvacuity": "There is a basis vector at the zero pair. Under total locality every pair from the chosen subspaces is a basis pair.",
+      "quantifiers": "The first coordinate belongs to the first subspace and the second to the second. The ambient relation is imposed on these coordinates.",
+      "scope_and_credit": "The free space follows the ordered-pair construction in the four authors' original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero vectors and the zero scalar are allowed in the generator formulas. Both tested translations stay in the supported submodule.",
+      "clause": "bilinearity-intersection",
+      "conclusion": "The compatibility subspace is the ordinary bilinearity subspace intersected with the free span of local pairs.",
+      "definitions": "The ordinary span includes additivity and scalar multiplication in both coordinates. Its intersection with the supported span is pulled back to the free space.",
+      "dependencies": "Equations 3 through 7 and Remark 1.10 supply the four families and the intersection. Lean uses the linear span and submodule infimum.",
+      "hypotheses": "The ordinary generators require membership of their coordinates in the chosen subspaces. The locality restriction applies to support in the intersection.",
+      "nonvacuity": "The intersection contains zero. With total locality all ordinary relation generators are supported on local pairs.",
+      "quantifiers": "The two additive families quantify over vectors of the corresponding subspaces. The scalar families also quantify over every scalar.",
+      "scope_and_credit": "This is the bilinearity intersection in Conjectural Statement 6.16. The appendix defines an alternative tensor product using a different construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A comparison against the empty support holds. Equal subspaces still use the explicit relation in equation 9.",
+      "clause": "componentwise-support",
+      "conclusion": "The two free vectors are related precisely when every cross-support comparison satisfies both corresponding-coordinate conditions.",
+      "definitions": "The support relation extends the paper's componentwise pair relation. PairConjectureOver applies spanRel to the componentwise product predicate.",
+      "dependencies": "Section 6.3 invokes equation 9 and equation 17 extends it across supports. The Mathlib product relation supplies the two comparisons.",
+      "hypotheses": "Both supports lie in the local free span, so every pair already has related coordinates within itself.",
+      "nonvacuity": "Singleton supports recover the pair relation. Both nonempty supports and empty supports occur in the free vector space.",
+      "quantifiers": "Every pair from the first support is tested against every pair from the second support. Each test compares the corresponding coordinates.",
+      "scope_and_credit": "The frozen target follows the explicit equation cited before Statement 6.16. Remark 6.15 also points to a four-entry reading for equal subspaces, addressed separately by Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero initial adjustment, zero is a witness whenever both antecedents hold. Empty supports remain covered by the test.",
+      "clause": "compatibility",
+      "conclusion": "There exists a replacement translate of the first vector related to both the second and the third vectors. This is the positive compatibility direction.",
+      "definitions": "Adding an intersection element preserves the class of the first vector. The conclusion uses the same replacement translate in both comparisons.",
+      "dependencies": "Definition 6.7 and equation 44 give the implication. PairConjectureOver pulls the intersection back to the supported span before applying LocalityCompatible.",
+      "hypotheses": "The first vector is related to the second vector and its initial translate is related to the third vector.",
+      "nonvacuity": "The fixed real witness realizes both antecedent comparisons with an allowed initial shift and excludes a joint replacement translate.",
+      "quantifiers": "The three free vectors and the initial adjustment in the intersection are universal. The replacement element of that same intersection is existential.",
+      "scope_and_credit": "The paper poses the positive conjecture. Trureturing gives the real counterexample, while Theorem 6.12 is the conditional quotient theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0cfdac5ff64f05cdb0741c642b48f7a24575a368c6454fb787fe117e4c03d560",
+  "repository": "lean4human/L4H-20261209-210312-FAD6-ClavierFoissyLopezPaychaConjecture616",
+  "reviewer_operation": "site-review-Z5UH4iCyHkjWRGD-rEaG99novh1BplPGbTNcxVx1CGg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjectural Statement 6.16 in Section 6.3 of the 2022 arXiv preprint is the original question. The six clauses cover both scalar fields from page 6, the ambient locality axioms, the local-pair free space, the four ordinary bilinearity generator families and their intersection, the support extension of the componentwise relation, and every quantifier and comparison in Definition 6.7. The positive target is checked in both languages. The quotient question and the filtered tensor and enveloping ideal conjectures have separate original positions.",
+  "source_digest": "18b21de893dd332e2c2e65288a2272e528672af57c28f29f77065a9ff4cd72ef",
+  "target_id": "proposition"
+}
