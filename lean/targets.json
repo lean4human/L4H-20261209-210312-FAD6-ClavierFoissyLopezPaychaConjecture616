@@ -24,6 +24,30 @@
           "value": "局部相容性允许两次局部性比较共用同一商类的代表元。结合原文定理 6.12，它足以保证局部张量积仍是局部向量空间。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifiers include empty testing subsets, zero vectors and supports, and zero or equal subspaces. Empty support makes a support comparison automatic. The initial adjustment and the witness may both be zero.",
+        "correspondence": {
+          "conclusion": "One element of the intersection can be added to the first vector to make both locality comparisons hold. The target requires this for both default fields.",
+          "correspondence": "The finitely supported functions extend functions on the product by zero. The supported submodule represents the free span of local pairs. The subtype pullback makes membership in the intersection a condition inside that free span.",
+          "definitions": "Definition 1.1 specifies ambient locality. Definition 1.4 gives local pairs. Equations 3 through 7 give bilinearity and the intersection. Equation 9 gives the componentwise relation, extended across supports by equation 17. Definition 6.7 gives compatibility.",
+          "hypotheses": "For each scalar field take an arbitrary vector space, a symmetric relation with related zeros and linear subspace polars, and any two linear subspaces. The compatibility step assumes membership of the initial adjustment and both stated locality comparisons.",
+          "reviewer": "site-review-Z5UH4iCyHkjWRGD-rEaG99novh1BplPGbTNcxVx1CGg",
+          "scope": "The positive target follows the componentwise relation explicitly specified in Section 6.3 over both default fields. The fixed Trureturing module contains a real counterexample to this assertion. The quotient question and conjectures on other ideals have independent source positions.",
+          "source_statement": "Section 6.3 on page 38 of the first arXiv version asks whether the intersection of the ordinary bilinearity subspace and the free span of local pairs is locality compatible. Page 6 sets the default scalar fields."
+        },
+        "dependencies": "The target uses the paper's free-space, support extension and compatibility definitions. Mathlib supplies finitely supported functions, submodules and the product relation. The later refutation supplies proof evidence.",
+        "domains": "The scalars are the real or complex numbers. The ambient space is an arbitrary Lean Type with the vector-space structure for the corresponding field. There is no dimension bound on either subspace.",
+        "evidence": {
+          "audit_sha256": "9d6851db0bca5c74b10945c7e6625db3261052098fb9e77b138a4dbdd61cd55e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0cfdac5ff64f05cdb0741c642b48f7a24575a368c6454fb787fe117e4c03d560"
+        },
+        "nonvacuity": "The pair of zeros belongs to the local Cartesian product. Total locality supplies admissible ambient examples. The fixed real instance realizes both antecedent comparisons and excludes a common adjustment.",
+        "preparer": "site-publication-fdcc11160cfb3f0927a0f3845959b54b8d14005c",
+        "reviewer": "site-review-Z5UH4iCyHkjWRGD-rEaG99novh1BplPGbTNcxVx1CGg",
+        "source_sha256": "18b21de893dd332e2c2e65288a2272e528672af57c28f29f77065a9ff4cd72ef",
+        "target_digest": "52da6f15a12c8920aa0c22553347103aefa1c2e525cff5a2fffe7567b12dae31"
+      },
       "source": {
         "authors": [
           "Pierre J. Clavier",
@@ -37,7 +61,7 @@
         "revision": "fdcc11160cfb3f0927a0f3845959b54b8d14005c",
         "sha256": "18b21de893dd332e2c2e65288a2272e528672af57c28f29f77065a9ff4cd72ef"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "52da6f15a12c8920aa0c22553347103aefa1c2e525cff5a2fffe7567b12dae31"
     }
   }

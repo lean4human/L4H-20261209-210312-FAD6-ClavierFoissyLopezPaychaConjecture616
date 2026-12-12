@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be $\\mathbb{R}$ or $\\mathbb{C}$, and let $E$ be any $K$-vector space.",
+      "id": "scalar-fields",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  CFLP616.PairConjectureOver ℝ ∧ CFLP616.PairConjectureOver ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r$ be a symmetric relation on $E$ with $r(0,0)$ such that $\\{x\\in E : \\forall u\\in U,\\ r(u,x)\\}$ is a linear subspace for every subset $U\\subseteq E$. Let $V,W\\subseteq E$ be any two linear subspaces, equipped with the restrictions of $r$.",
+      "id": "ambient-locality",
+      "lean_fragment": "def CFLP616.IsLocalityVectorSpace (K : Type) {E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) : Prop :=\n  (∀ ⦃x y⦄, r x y → r y x) ∧ r 0 0 ∧ ∀ U : Set E,\n    ∃ S : Submodule K E, (S : Set E) = {x | ∀ u ∈ U, r u x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $V\\times_r W=\\{(v,w)\\in V\\times W : r(v,w)\\}$ and let $F=K(V\\times_r W)$ be the free vector space on this set.",
+      "id": "local-pair-span",
+      "lean_fragment": "def CFLP616.localityProduct {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Set (E × E) :=\n  {p | p.1 ∈ V ∧ p.2 ∈ W ∧ r p.1 p.2}\n\ndef CFLP616.spanRel {K X : Type} [Zero K] (s : X → X → Prop) (a b : X →₀ K) : Prop :=\n  ∀ x ∈ a.support, ∀ y ∈ b.support, s x y\n\nnoncomputable def CFLP616.bilRelations {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  Submodule.span K {f |\n    (∃ a ∈ V, ∃ b ∈ V, ∃ x ∈ W,\n      f = Finsupp.single (a + b, x) 1 - Finsupp.single (a, x) 1 -\n        Finsupp.single (b, x) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ y ∈ W,\n      f = Finsupp.single (a, x + y) 1 - Finsupp.single (a, x) 1 -\n        Finsupp.single (a, y) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ k : K,\n      f = Finsupp.single (k • a, x) 1 - k • Finsupp.single (a, x) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ k : K,\n      f = Finsupp.single (a, k • x) 1 - k • Finsupp.single (a, x) 1)}\n\nnoncomputable def CFLP616.freeSpan {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  Finsupp.supported K K (CFLP616.localityProduct r V W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the free vector space $K(V\\times W)$, let $I_{\\mathrm{bil}}(V,W)$ be the span of the ordinary additivity and scalar-multiplication relations in each of the two coordinates. Set $I=I_{\\mathrm{bil}}(V,W)\\cap F$.",
+      "id": "bilinearity-intersection",
+      "lean_fragment": "noncomputable def CFLP616.bilRelations {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  Submodule.span K {f |\n    (∃ a ∈ V, ∃ b ∈ V, ∃ x ∈ W,\n      f = Finsupp.single (a + b, x) 1 - Finsupp.single (a, x) 1 -\n        Finsupp.single (b, x) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ y ∈ W,\n      f = Finsupp.single (a, x + y) 1 - Finsupp.single (a, x) 1 -\n        Finsupp.single (a, y) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ k : K,\n      f = Finsupp.single (k • a, x) 1 - k • Finsupp.single (a, x) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ k : K,\n      f = Finsupp.single (a, k • x) 1 - k • Finsupp.single (a, x) 1)}\n\nnoncomputable def CFLP616.freeSpan {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  Finsupp.supported K K (CFLP616.localityProduct r V W)\n\nnoncomputable def CFLP616.bilIdeal {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  CFLP616.bilRelations V W ⊓ CFLP616.freeSpan r V W",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a,b\\in F$, write $s(a,b)$ if every $(v,w)$ in the support of $a$ and every $(v^\\prime,w^\\prime)$ in the support of $b$ satisfy $r(v,v^\\prime)$ and $r(w,w^\\prime)$.",
+      "id": "componentwise-support",
+      "lean_fragment": "def CFLP616.spanRel {K X : Type} [Zero K] (s : X → X → Prop) (a b : X →₀ K) : Prop :=\n  ∀ x ∈ a.support, ∀ y ∈ b.support, s x y\n\nnoncomputable def CFLP616.bilRelations {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  Submodule.span K {f |\n    (∃ a ∈ V, ∃ b ∈ V, ∃ x ∈ W,\n      f = Finsupp.single (a + b, x) 1 - Finsupp.single (a, x) 1 -\n        Finsupp.single (b, x) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ y ∈ W,\n      f = Finsupp.single (a, x + y) 1 - Finsupp.single (a, x) 1 -\n        Finsupp.single (a, y) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ k : K,\n      f = Finsupp.single (k • a, x) 1 - k • Finsupp.single (a, x) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ k : K,\n      f = Finsupp.single (a, k • x) 1 - k • Finsupp.single (a, x) 1)}\n\nnoncomputable def CFLP616.freeSpan {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  Finsupp.supported K K (CFLP616.localityProduct r V W)\n\nnoncomputable def CFLP616.bilIdeal {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  CFLP616.bilRelations V W ⊓ CFLP616.freeSpan r V W\n\ndef CFLP616.LocalityCompatible {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (W : Submodule K E) : Prop :=\n  ∀ x y z, ∀ w ∈ W, r x y → r (x + w) z →\n    ∃ w' ∈ W, r (x + w') y ∧ r (x + w') z\n\ndef CFLP616.PairConjectureOver (K : Type) [Field K] : Prop :=\n  ∀ (E : Type) [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E), CFLP616.IsLocalityVectorSpace K r →\n    CFLP616.LocalityCompatible\n      (fun a b : CFLP616.freeSpan r V W => CFLP616.spanRel (Prod.RProd r r) a.1 b.1)\n      ((CFLP616.bilIdeal r V W).comap (CFLP616.freeSpan r V W).subtype)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $I$ always locality compatible with $s$? That is, for every $x,y,z\\in F$ and $t\\in I$, does $s(x,y)\\land s(x+t,z)$ imply that there exists $t^\\prime\\in I$ with $s(x+t^\\prime,y)\\land s(x+t^\\prime,z)$?",
+      "id": "compatibility",
+      "lean_fragment": "def CFLP616.LocalityCompatible {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (W : Submodule K E) : Prop :=\n  ∀ x y z, ∀ w ∈ W, r x y → r (x + w) z →\n    ∃ w' ∈ W, r (x + w') y ∧ r (x + w') z\n\ndef CFLP616.PairConjectureOver (K : Type) [Field K] : Prop :=\n  ∀ (E : Type) [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E), CFLP616.IsLocalityVectorSpace K r →\n    CFLP616.LocalityCompatible\n      (fun a b : CFLP616.freeSpan r V W => CFLP616.spanRel (Prod.RProd r r) a.1 b.1)\n      ((CFLP616.bilIdeal r V W).comap (CFLP616.freeSpan r V W).subtype)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fdcc11160cfb3f0927a0f3845959b54b8d14005c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the original compatibility question over both the real and complex fields. It specifies ordinary bilinearity, the componentwise support relation and a single adjustment for both comparisons.",
+      "credit": "Pierre J. Clavier, Loïc Foissy, Diego A. López and Sylvie Paycha posed Conjectural Statement Six point Sixteen in their 2022 preprint. Trureturing formalized a counterexample over the real numbers.",
+      "motivation": "Locality compatibility lets two comparisons involving the same quotient class use a common representative. With the quotient theorem this would make the locality tensor product a locality vector space.",
+      "statement": "Put $V\\times_r W=\\{(v,w)\\in V\\times W : r(v,w)\\}$ and let $F=K(V\\times_r W)$ be the free vector space on this set. In the free vector space $K(V\\times W)$, let $I_{\\mathrm{bil}}(V,W)$ be the span of the ordinary additivity and scalar-multiplication relations in each of the two coordinates. Set $I=I_{\\mathrm{bil}}(V,W)\\cap F$.\n\nFor $a,b\\in F$, write $s(a,b)$ if every $(v,w)$ in the support of $a$ and every $(v^\\prime,w^\\prime)$ in the support of $b$ satisfy $r(v,v^\\prime)$ and $r(w,w^\\prime)$. Is $I$ always locality compatible with $s$? That is, for every $x,y,z\\in F$ and $t\\in I$, does $s(x,y)\\land s(x+t,z)$ imply that there exists $t^\\prime\\in I$ with $s(x+t^\\prime,y)\\land s(x+t^\\prime,z)$?",
+      "title": "Clavier–Foissy–López–Paycha Conjectural Statement 6.16 on locality compatibility"
+    },
+    "zh": {
+      "contribution": "Lean 目标分别陈述实数域和复数域上的原猜想，明确通常双线性关系、逐分量关系的支集延拓，以及同时满足两次比较的共同平移量。",
+      "credit": "Pierre J. Clavier、Loïc Foissy、Diego A. López 和 Sylvie Paycha 在二〇二二年的预印本中提出猜想性陈述第六点十六。Trureturing 形式化了实数域上的反例。",
+      "motivation": "局部相容性使涉及同一商类的两次局部比较可以共用一个代表元。结合论文的商空间定理，这一性质本可保证局部张量积仍是局部向量空间。",
+      "statement": "令 $V\\times_r W=\\{(v,w)\\in V\\times W : r(v,w)\\}$，并记以它为基的自由向量空间为 $F=K(V\\times_r W)$。在自由向量空间 $K(V\\times W)$ 中，令 $I_{\\mathrm{bil}}(V,W)$ 为两个坐标各自的通常加法关系和数乘关系所张成的子空间。置 $I=I_{\\mathrm{bil}}(V,W)\\cap F$。\n\n对 $a,b\\in F$，若 $a$ 的支集中的每个 $(v,w)$ 与 $b$ 的支集中的每个 $(v^\\prime,w^\\prime)$ 均满足 $r(v,v^\\prime)$ 和 $r(w,w^\\prime)$，就记为 $s(a,b)$。问 $I$ 是否总与 $s$ 局部相容？也就是说，对任意 $x,y,z\\in F$ 和 $t\\in I$，若 $s(x,y)\\land s(x+t,z)$，是否存在 $t^\\prime\\in I$ 使得 $s(x+t^\\prime,y)\\land s(x+t^\\prime,z)$？",
+      "title": "Clavier–Foissy–López–Paycha 猜想 6.16：局部张量积中的局部相容性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210312-FAD6-ClavierFoissyLopezPaychaConjecture616",
+  "review_scope": {
+    "boundary_cases": "The quantifiers include empty testing subsets, zero vectors and supports, and zero or equal subspaces. Empty support makes a support comparison automatic. The initial adjustment and the witness may both be zero.",
+    "correspondence": {
+      "conclusion": "One element of the intersection can be added to the first vector to make both locality comparisons hold. The target requires this for both default fields.",
+      "correspondence": "The finitely supported functions extend functions on the product by zero. The supported submodule represents the free span of local pairs. The subtype pullback makes membership in the intersection a condition inside that free span.",
+      "definitions": "Definition 1.1 specifies ambient locality. Definition 1.4 gives local pairs. Equations 3 through 7 give bilinearity and the intersection. Equation 9 gives the componentwise relation, extended across supports by equation 17. Definition 6.7 gives compatibility.",
+      "hypotheses": "For each scalar field take an arbitrary vector space, a symmetric relation with related zeros and linear subspace polars, and any two linear subspaces. The compatibility step assumes membership of the initial adjustment and both stated locality comparisons.",
+      "reviewer": "site-review-Z5UH4iCyHkjWRGD-rEaG99novh1BplPGbTNcxVx1CGg",
+      "scope": "The positive target follows the componentwise relation explicitly specified in Section 6.3 over both default fields. The fixed Trureturing module contains a real counterexample to this assertion. The quotient question and conjectures on other ideals have independent source positions.",
+      "source_statement": "Section 6.3 on page 38 of the first arXiv version asks whether the intersection of the ordinary bilinearity subspace and the free span of local pairs is locality compatible. Page 6 sets the default scalar fields."
+    },
+    "dependencies": "The target uses the paper's free-space, support extension and compatibility definitions. Mathlib supplies finitely supported functions, submodules and the product relation. The later refutation supplies proof evidence.",
+    "domains": "The scalars are the real or complex numbers. The ambient space is an arbitrary Lean Type with the vector-space structure for the corresponding field. There is no dimension bound on either subspace.",
+    "nonvacuity": "The pair of zeros belongs to the local Cartesian product. Total locality supplies admissible ambient examples. The fixed real instance realizes both antecedent comparisons and excludes a common adjustment.",
+    "preparer": "site-publication-fdcc11160cfb3f0927a0f3845959b54b8d14005c",
+    "reviewer": "site-review-Z5UH4iCyHkjWRGD-rEaG99novh1BplPGbTNcxVx1CGg",
+    "source_sha256": "18b21de893dd332e2c2e65288a2272e528672af57c28f29f77065a9ff4cd72ef",
+    "target_digest": "52da6f15a12c8920aa0c22553347103aefa1c2e525cff5a2fffe7567b12dae31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pierre J. Clavier",
+      "Loïc Foissy",
+      "Diego A. López",
+      "Sylvie Paycha"
+    ],
+    "locator": "§6.3, Conjectural statement 6.16 (“Pair of locality vector spaces”), printed and PDF p. 38.",
+    "path": "README.md",
+    "prior_credit": "Clavier, Foissy, López and Paycha posed Conjectural Statement 6.16 in 2022. The cited fixed TrureTuring result refutes the universal compatibility assertion for the componentwise relation in equation (9).",
+    "revision": "fdcc11160cfb3f0927a0f3845959b54b8d14005c",
+    "sha256": "18b21de893dd332e2c2e65288a2272e528672af57c28f29f77065a9ff4cd72ef"
+  },
+  "source_digest": "18b21de893dd332e2c2e65288a2272e528672af57c28f29f77065a9ff4cd72ef",
+  "sources": {
+    "README.md": {
+      "sha256": "18b21de893dd332e2c2e65288a2272e528672af57c28f29f77065a9ff4cd72ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef CFLP616.IsLocalityVectorSpace (K : Type) {E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) : Prop :=\n  (∀ ⦃x y⦄, r x y → r y x) ∧ r 0 0 ∧ ∀ U : Set E,\n    ∃ S : Submodule K E, (S : Set E) = {x | ∀ u ∈ U, r u x}\n\ndef CFLP616.localityProduct {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Set (E × E) :=\n  {p | p.1 ∈ V ∧ p.2 ∈ W ∧ r p.1 p.2}\n\ndef CFLP616.spanRel {K X : Type} [Zero K] (s : X → X → Prop) (a b : X →₀ K) : Prop :=\n  ∀ x ∈ a.support, ∀ y ∈ b.support, s x y\n\nnoncomputable def CFLP616.bilRelations {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  Submodule.span K {f |\n    (∃ a ∈ V, ∃ b ∈ V, ∃ x ∈ W,\n      f = Finsupp.single (a + b, x) 1 - Finsupp.single (a, x) 1 -\n        Finsupp.single (b, x) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ y ∈ W,\n      f = Finsupp.single (a, x + y) 1 - Finsupp.single (a, x) 1 -\n        Finsupp.single (a, y) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ k : K,\n      f = Finsupp.single (k • a, x) 1 - k • Finsupp.single (a, x) 1) ∨\n    (∃ a ∈ V, ∃ x ∈ W, ∃ k : K,\n      f = Finsupp.single (a, k • x) 1 - k • Finsupp.single (a, x) 1)}\n\nnoncomputable def CFLP616.freeSpan {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  Finsupp.supported K K (CFLP616.localityProduct r V W)\n\nnoncomputable def CFLP616.bilIdeal {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E) : Submodule K (E × E →₀ K) :=\n  CFLP616.bilRelations V W ⊓ CFLP616.freeSpan r V W\n\ndef CFLP616.LocalityCompatible {K E : Type} [Field K] [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (W : Submodule K E) : Prop :=\n  ∀ x y z, ∀ w ∈ W, r x y → r (x + w) z →\n    ∃ w' ∈ W, r (x + w') y ∧ r (x + w') z\n\ndef CFLP616.PairConjectureOver (K : Type) [Field K] : Prop :=\n  ∀ (E : Type) [AddCommGroup E] [Module K E]\n    (r : E → E → Prop) (V W : Submodule K E), CFLP616.IsLocalityVectorSpace K r →\n    CFLP616.LocalityCompatible\n      (fun a b : CFLP616.freeSpan r V W => CFLP616.spanRel (Prod.RProd r r) a.1 b.1)\n      ((CFLP616.bilIdeal r V W).comap (CFLP616.freeSpan r V W).subtype)\n\n/-- Clavier–Foissy–López–Paycha, Conjectural statement 6.16, with the pair relation of (9). -/\ndef wishpool_target_prop : Prop :=\n  CFLP616.PairConjectureOver ℝ ∧ CFLP616.PairConjectureOver ℂ\n",
+    "state": "preparing",
+    "target_digest": "52da6f15a12c8920aa0c22553347103aefa1c2e525cff5a2fffe7567b12dae31"
+  },
+  "target_id": "proposition"
+}
