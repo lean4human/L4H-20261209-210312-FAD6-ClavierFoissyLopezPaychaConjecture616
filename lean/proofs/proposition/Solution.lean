@@ -11,6 +11,13 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
   unfold wishpool_target_prop at h
   have hReal := h.1
   unfold CFLP616.PairConjectureOver at hReal
+  -- Use the upstream submodule type for every element of the real counterexample.
+  have hCompatible : LocalityCompatible
+      (fun a b : freeSpan rel (⊤ : Submodule ℝ (Fin 5 → ℝ)) ⊤ =>
+        spanRel (Prod.RProd rel rel) a.1 b.1)
+      ((bilIdeal (K := ℝ) rel ⊤ ⊤).comap (freeSpan (K := ℝ) rel ⊤ ⊤).subtype) := by
+    have hc := hReal (Fin 5 → ℝ) rel ⊤ ⊤ rel_locality
+    exact hc
   let x : freeSpan rel (⊤ : Submodule ℝ (Fin 5 → ℝ)) ⊤ :=
     ⟨X 1, X_supported 1 (Or.inl rfl)⟩
   let x' : freeSpan rel (⊤ : Submodule ℝ (Fin 5 → ℝ)) ⊤ :=
@@ -29,8 +36,7 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
   have hxz : spanRel (Prod.RProd rel rel) (x + (x' - x)).1 z.1 := by
     rw [show x + (x' - x) = x' by module]
     exact X_related _ diagonal 2 4 (Or.inr ⟨rfl, rfl⟩)
-  obtain ⟨w, hw, hwy, hwz⟩ := hReal (Fin 5 → ℝ) rel ⊤ ⊤ rel_locality
-    x y z (x' - x) hw hxy hxz
+  obtain ⟨w, hw, hwy, hwz⟩ := hCompatible x y z (x' - x) hw hxy hxz
   have ha : phi 0 (x + w).1 = 1 := by
     change phi 0 (X 1 + w.1) = 1
     have hw0 : phi 0 w.1 = 0 := phi_vanishes 0 hw.1
